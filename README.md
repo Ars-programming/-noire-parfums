@@ -1,6 +1,41 @@
 # NOIRÉ PARFUMS
 
-Frontend for an independent luxury perfume house. Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, Motion (Framer Motion), Zustand, next-intl (English / Russian) and Lucide icons. Frontend only: no backend, orders or payments.
+[![CI](https://github.com/Ars-programming/noire-parfums/actions/workflows/ci.yml/badge.svg)](https://github.com/Ars-programming/noire-parfums/actions/workflows/ci.yml)
+
+A bilingual (English / Russian) storefront for an original, independent luxury perfume house. It is built as a portfolio-grade frontend: editorial typography, restrained motion, a complete shopping flow and production-ready SEO, accessibility and security. Frontend only: there is no backend, and no orders or payments are processed.
+
+**Live demo:** not deployed yet (see [Deploy to Vercel](#deploy-to-vercel)).
+
+![Home page](docs/screenshots/home-desktop.jpg)
+
+| Product page | Mobile (Russian) | Social preview |
+| --- | --- | --- |
+| ![Product page](docs/screenshots/product-desktop.jpg) | ![Mobile product page in Russian](docs/screenshots/product-mobile-ru.jpg) | ![Generated social preview](docs/screenshots/preview-product-en.jpg) |
+
+## Features
+
+- **Pages:** Home, Shop, Collections, collection detail, Product detail, About, Cart, Wishlist, Contact, localized 404 and error pages.
+- **Catalogue:** 14 original fragrances in 4 collections, with full English and Russian copy, olfactory pyramids, sizes and prices in USD.
+- **Shopping:** search across both languages, filters (collection, family, concentration, price), five sort orders, all kept in the URL so results can be shared.
+- **Cart and wishlist:** cart drawer and cart page, quantity controls, free-delivery threshold, wishlist; both persist in localStorage and across languages. Checkout opens a clear "demo store" notice.
+- **Forms:** contact form and newsletter sign-up with accessible, localized validation.
+- **Experience:** Cormorant Garamond and Manrope with Cyrillic support, page transitions and scroll reveals that respect reduced-motion settings, responsive layouts from 360 px to wide desktop.
+- **SEO:** localized metadata, canonical and hreflang links, sitemap, robots.txt, per-page and per-product social preview images, JSON-LD for Product, BreadcrumbList, Organization and FAQ.
+- **Accessibility:** WCAG AA colour contrast, keyboard-operable menus, drawers and gallery, skip link, landmarks; axe-core reports no violations on all pages in both languages.
+- **Hardening:** genuine HTTP 404 status for unknown URLs, Content Security Policy and other security headers, end-to-end tests in CI.
+
+## Tech stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Cache Components / Partial Prerendering) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animation | Motion (Framer Motion) |
+| State | Zustand (persisted cart and wishlist) |
+| i18n | next-intl (English, Russian) |
+| Icons | Lucide React |
+| Testing | Playwright, ESLint, TypeScript, GitHub Actions |
 
 ## Run locally
 
@@ -22,9 +57,14 @@ npm start
 Checks:
 
 ```bash
-npx tsc --noEmit     # type check
+npm run typecheck    # TypeScript
 npm run lint         # ESLint
+npm run build        # production build
+npx playwright install chromium   # once, downloads the test browser
+npm test             # end-to-end tests (starts the production server on port 3100)
 ```
+
+The end-to-end suite (`tests/`) covers the cart, wishlist, filters, sorting, search in both languages, language switching, forms, mobile navigation, a broken-link crawl, real HTTP 404 status codes and the security headers. CI runs lint, type check, build and the tests on every push and pull request.
 
 ## Site URL
 
@@ -35,6 +75,17 @@ npm run lint         # ESLint
 - Any other production build: required. The build stops with a clear error if it is missing, so a localhost address can never go live.
 
 Social preview images are generated per language at `/[locale]/opengraph-image` and per product at `/[locale]/product/[slug]/opengraph-image`. Their fonts are in `src/assets/fonts` (SIL Open Font License).
+
+## Deploy to Vercel
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub (the free Hobby plan is enough).
+2. **Add New → Project**, then import `Ars-programming/noire-parfums`.
+3. Keep the detected defaults (Framework: Next.js, Build: `next build`). No environment variables are required: the Vercel production domain is used for canonical URLs automatically.
+4. Click **Deploy**. When you later connect your own domain, add `NEXT_PUBLIC_SITE_URL=https://your-domain` under Settings → Environment Variables and redeploy.
+
+## Security headers
+
+Set in `next.config.ts` for every route: Content-Security-Policy (production only; same-origin scripts, styles, images, fonts and connections, no framing), X-Frame-Options `DENY`, X-Content-Type-Options `nosniff`, Referrer-Policy `strict-origin-when-cross-origin`, Permissions-Policy (camera, microphone, geolocation, payment, USB and topics disabled), Cross-Origin-Opener-Policy `same-origin` and Strict-Transport-Security (2 years). The CSP allows inline scripts because pages are statically prerendered and cannot carry per-request nonces.
 
 ## Structure
 
@@ -47,9 +98,15 @@ src/data/            products.ts (14 fragrances, EN/RU), collections.ts, notes.t
 src/lib/             catalog (data access), filters, cart totals, seo, format, validation
 src/stores/          cart, wishlist (persisted to localStorage), ui
 src/i18n/            next-intl routing, request config, navigation
-src/proxy.ts         locale detection and redirects
+src/proxy.ts         locale detection, redirects, 404 for unknown product/collection slugs
+tests/               Playwright end-to-end tests
+.github/workflows/   CI
 ```
 
 ## Product imagery
 
 Product and collection visuals are original SVG renderings (`src/components/product/BottleArt.tsx`) in a 4:5 frame. To use photography instead, add images under `public/images/products/<slug>/` and swap `BottleArt` for `next/image` in `ProductCard` and `ProductGallery`; AVIF/WebP output is already configured.
+
+## License
+
+Code © NOIRÉ PARFUMS demo project. Fonts are licensed under the SIL Open Font License (see `src/assets/fonts`). NOIRÉ PARFUMS is a fictional brand created for this project.

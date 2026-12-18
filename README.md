@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NOIRÉ PARFUMS
 
-## Getting Started
+Frontend for an independent luxury perfume house. Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, Motion (Framer Motion), Zustand, next-intl (English / Russian) and Lucide icons. Frontend only: no backend, orders or payments.
 
-First, run the development server:
+## Run locally
+
+Requires Node.js 20.9+ (tested with Node 22) and npm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000  (redirects to /en)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Checks:
 
-## Learn More
+```bash
+npx tsc --noEmit     # type check
+npm run lint         # ESLint
+```
 
-To learn more about Next.js, take a look at the following resources:
+Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.your-domain.com`) before deploying so canonical URLs, hreflang, the sitemap and structured data use the real domain.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+messages/            en.json, ru.json (all interface copy)
+src/app/[locale]/    pages: home, shop, collections, collections/[slug], product/[slug], about, cart, wishlist, contact, 404, error
+src/app/             sitemap.ts, robots.ts, icon.svg
+src/components/      ui, layout, product, shop, cart, home, forms, motion, brand, wishlist
+src/data/            products.ts (14 fragrances, EN/RU), collections.ts, notes.ts
+src/lib/             catalog (data access), filters, cart totals, seo, format, validation
+src/stores/          cart, wishlist (persisted to localStorage), ui
+src/i18n/            next-intl routing, request config, navigation
+src/proxy.ts         locale detection and redirects
+```
 
-## Deploy on Vercel
+## Product imagery
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Product and collection visuals are original SVG renderings (`src/components/product/BottleArt.tsx`) in a 4:5 frame. To use photography instead, add images under `public/images/products/<slug>/` and swap `BottleArt` for `next/image` in `ProductCard` and `ProductGallery`; AVIF/WebP output is already configured.

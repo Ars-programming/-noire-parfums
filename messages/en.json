@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "title": "NOIRÉ PARFUMS — Maison de parfum",
+    "description": "NOIRÉ PARFUMS is an independent perfume house composing quiet, enduring fragrances from rare natural materials. Discover the collections.",
+    "shop": "Shop all fragrances",
+    "shopDescription": "Explore every NOIRÉ fragrance. Search and filter by collection, olfactory family, concentration and price.",
+    "collections": "Collections",
+    "collectionsDescription": "Four collections, four ways of seeing scent: Les Nocturnes, Matière Brute, Jardins Invisibles and Les Absolus.",
+    "about": "About the house",
+    "aboutDescription": "The story, materials and craft behind NOIRÉ PARFUMS, an independent house of perfume.",
+    "contact": "Contact",
+    "contactDescription": "Write to the NOIRÉ client concierge for fragrance advice, orders and press enquiries.",
+    "cart": "Your bag",
+    "wishlist": "Wishlist",
+    "notFound": "Page not found"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "brand": "NOIRÉ PARFUMS",
+    "home": "Home",
+    "close": "Close",
+    "from": "From {price}",
+    "discover": "Discover",
+    "viewAll": "View all",
+    "shopNow": "Shop now",
+    "explore": "Explore",
+    "new": "New",
+    "backToShop": "Back to shop",
+    "loading": "Loading",
+    "demoNote": "Demonstration store: no orders, payments or messages are processed.",
+    "breadcrumb": "Breadcrumb"
+  },
+  "nav": {
+    "shop": "Shop",
+    "collections": "Collections",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Bag",
+    "wishlist": "Wishlist",
+    "search": "Search",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "switchLanguage": "Switch language to {language}",
+    "cartCount": "Bag, {count, plural, =0 {empty} one {# item} other {# items}}",
+    "wishlistCount": "Wishlist, {count, plural, =0 {empty} one {# item} other {# items}}",
+    "announcement": "Complimentary delivery over $250 · Two samples with every order"
+  },
+  "languages": {
+    "en": "English",
+    "ru": "Русский"
+  },
+  "footer": {
+    "tagline": "An independent house of perfume. Composed slowly, worn for a lifetime.",
+    "shop": "Shop",
+    "house": "The house",
+    "help": "Client care",
+    "allFragrances": "All fragrances",
+    "newArrivals": "New arrivals",
+    "extraits": "Extraits de parfum",
+    "ourStory": "Our story",
+    "craft": "Craft & materials",
+    "contact": "Contact us",
+    "shipping": "Shipping & returns",
+    "faq": "Fragrance advice",
+    "rights": "© {year} NOIRÉ PARFUMS. All rights reserved.",
+    "madeIn": "Composed in Paris · Worn everywhere",
+    "language": "Language",
+    "currency": "Prices in USD"
+  },
+  "newsletter": {
+    "eyebrow": "Correspondence",
+    "title": "Letters from the atelier",
+    "body": "New compositions, limited editions and notes from our perfumers, sent a few times a season. Never more.",
+    "label": "Email address",
+    "placeholder": "your@email.com",
+    "submit": "Subscribe",
+    "consent": "By subscribing you agree to receive our letters. Unsubscribe at any time.",
+    "success": "Thank you. Your first letter will arrive with our next collection.",
+    "invalid": "Please enter a valid email address."
+  },
+  "families": {
+    "woody": "Woody",
+    "floral": "Floral",
+    "amber": "Amber",
+    "leather": "Leather",
+    "citrus": "Citrus",
+    "aromatic": "Aromatic"
+  },
+  "concentration": {
+    "edp": "Eau de parfum",
+    "extrait": "Extrait de parfum"
+  },
+  "product": {
+    "addToBag": "Add to bag",
+    "added": "Added to bag",
+    "size": "Size",
+    "sizeOption": "{ml} ml",
+    "selectSize": "Select size",
+    "addToWishlist": "Add to wishlist",
+    "removeFromWishlist": "Remove from wishlist",
+    "notes": "Olfactory notes",
+    "top": "Top",
+    "heart": "Heart",
+    "base": "Base",
+    "story": "The story",
+    "mood": "Wear it for",
+    "family": "Family",
+    "concentrationLabel": "Concentration",
+    "intensity": "Intensity",
+    "intensityValue": "{value} of 5",
+    "collection": "Collection",
+    "year": "Created",
+    "details": "Details",
+    "detailsBody": "Composed and macerated in France. Glass flacon with a hand-polished cap, presented in a recycled cotton-paper box. Contains alcohol, fragrance and water.",
+    "delivery": "Delivery & returns",
+    "deliveryBody": "Complimentary delivery on orders over $250. Unopened fragrances may be returned within 30 days. Every order includes two samples of your choice.",
+    "related": "You may also like",
+    "gallery": "Product images",
+    "imageOf": "Image {current} of {total}",
+    "viewImage": "View image {index}",
+    "prev": "Previous image",
+    "next": "Next image",
+    "views": {
+      "front": "{name} flacon, front view",
+      "angle": "{name} flacon on a stone plinth",
+      "detail": "Detail of the {name} cap and label",
+      "box": "{name} flacon with its box"
+    },
+    "quickAdd": "Quick add {name} to bag"
+  },
+  "shop": {
+    "eyebrow": "The fragrances",
+    "title": "All fragrances",
+    "intro": "Fourteen compositions across four collections. Each one made in small batches from materials we can trace.",
+    "results": "{count, plural, =0 {No fragrances} one {# fragrance} other {# fragrances}}",
+    "filters": "Filters",
+    "filterCount": "Filters ({count})",
+    "clearAll": "Clear all",
+    "showResults": "Show {count, plural, =0 {no results} one {# result} other {# results}}",
+    "searchLabel": "Search fragrances",
+    "searchPlaceholder": "Search by name, note or mood",
+    "collection": "Collection",
+    "family": "Olfactory family",
+    "concentration": "Concentration",
+    "price": "Price",
+    "priceBands": {
+      "under-200": "Under $200",
+      "200-250": "$200 – $250",
+      "over-250": "Over $250"
+    },
+    "sort": "Sort by",
+    "sorts": {
+      "featured": "Featured",
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "name": "Name A–Z"
+    },
+    "removeFilter": "Remove filter {label}",
+    "searchFor": "Results for “{query}”",
+    "emptyTitle": "Nothing matches yet",
+    "emptyBody": "Try a different note or remove a filter. Our concierge can also help you find a fragrance.",
+    "emptyCta": "Reset filters"
+  },
+  "collections": {
+    "eyebrow": "Collections",
+    "title": "Four ways of seeing scent",
+    "intro": "Each collection is a point of view: the night, the raw material, the remembered garden and the absolute. Begin wherever you feel at home.",
+    "fragranceCount": "{count, plural, one {# fragrance} other {# fragrances}}",
+    "viewCollection": "View collection",
+    "inCollection": "In this collection",
+    "otherCollections": "Other collections"
+  },
+  "cart": {
+    "title": "Your bag",
+    "empty": "Your bag is empty",
+    "emptyBody": "Discover our fragrances and find the one that feels like yours.",
+    "continue": "Continue shopping",
+    "viewBag": "View bag",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "shipping": "Delivery",
+    "shippingFree": "Complimentary",
+    "shippingCalc": "{price}",
+    "total": "Total",
+    "freeShippingProgress": "You are {amount} away from complimentary delivery.",
+    "freeShippingReached": "You have unlocked complimentary delivery.",
+    "samples": "Two complimentary samples are included with every order.",
+    "quantity": "Quantity",
+    "increase": "Increase quantity of {name}",
+    "decrease": "Decrease quantity of {name}",
+    "remove": "Remove",
+    "removeItem": "Remove {name} from bag",
+    "moveToWishlist": "Move to wishlist",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "lineSize": "{ml} ml · {concentration}",
+    "summary": "Order summary",
+    "secure": "Secure checkout · Free returns within 30 days",
+    "checkoutTitle": "Checkout is not available",
+    "checkoutBody": "This is a demonstration of the NOIRÉ PARFUMS storefront. Payments and orders are not processed, so nothing will be charged. Your bag stays saved on this device.",
+    "checkoutOk": "Understood",
+    "clear": "Clear bag"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "intro": "Fragrances you are considering, saved on this device.",
+    "empty": "Your wishlist is empty",
+    "emptyBody": "Tap the heart on any fragrance to keep it here for later.",
+    "moveToBag": "Add to bag",
+    "remove": "Remove {name} from wishlist",
+    "count": "{count, plural, one {# fragrance saved} other {# fragrances saved}}"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search fragrances",
+    "placeholder": "Search a name, a note, a mood…",
+    "suggestions": "Popular searches",
+    "terms": [
+      "Oud",
+      "Iris",
+      "Rose",
+      "Vetiver",
+      "Vanilla"
+    ],
+    "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "noResults": "No fragrance matches “{query}”.",
+    "viewAll": "View all results",
+    "fragrances": "Fragrances"
+  },
+  "home": {
+    "heroEyebrow": "Maison de parfum · Paris",
+    "heroTitle": "The scent of what remains unsaid",
+    "heroBody": "Quiet, enduring fragrances composed from rare natural materials, made in small batches and meant to be worn for a lifetime.",
+    "heroPrimary": "Discover the fragrances",
+    "heroSecondary": "Explore the collections",
+    "heroProduct": "Featured: {name}",
+    "scroll": "Scroll",
+    "featuredEyebrow": "Signature fragrances",
+    "featuredTitle": "Worn close, remembered long",
+    "featuredBody": "Our most loved compositions, each one a portrait of a single material, place or hour.",
+    "collectionsEyebrow": "Signature collections",
+    "collectionsTitle": "Four points of view",
+    "spotlightEyebrow": "New · Les Absolus",
+    "spotlightBody": "Our newest extrait. A golden oud made luminous with saffron and rose, finished by hand in numbered flacons.",
+    "spotlightCta": "Discover {name}",
+    "storyEyebrow": "The house",
+    "storyTitle": "Perfume as a slow art",
+    "storyBody": "NOIRÉ was founded on a simple idea: fewer fragrances, made better. We work with a small circle of growers and distillers, age our concentrates for up to eight weeks and release a new composition only when it is ready.",
+    "storyCta": "Read our story",
+    "pillars": [
+      {
+        "title": "Traceable materials",
+        "body": "Iris from Tuscany, vetiver from Haiti, sandalwood from New Caledonia, each sourced from growers we know by name."
+      },
+      {
+        "title": "Slow maceration",
+        "body": "Every batch rests for up to eight weeks before filtering, so the accords settle and deepen."
+      },
+      {
+        "title": "Made to last",
+        "body": "High concentrations for fragrances that stay with you from morning to night, refillable flacons and recyclable boxes."
+      }
+    ],
+    "marquee": [
+      "Iris butter",
+      "Haitian vetiver",
+      "Turkish rose",
+      "Atlas cedar",
+      "Bourbon vanilla",
+      "Saffron",
+      "Oud",
+      "Labdanum"
+    ],
+    "quoteBody": "A fragrance should not announce you. It should be discovered, slowly, by the people who come close.",
+    "quoteAuthor": "Founder's note"
+  },
+  "about": {
+    "eyebrow": "Our story",
+    "title": "An independent house of perfume",
+    "intro": "NOIRÉ PARFUMS creates fragrances for people who prefer to be discovered rather than noticed. Every composition starts with one material and one question: what is the most honest way to let it speak?",
+    "chapters": [
+      {
+        "title": "The beginning",
+        "body": "The house began in a small atelier with a single organ of raw materials and a notebook of impressions: black velvet, cold ash, linen in the sun. Those notes became our first three fragrances."
+      },
+      {
+        "title": "The materials",
+        "body": "We work with a short list of growers and distillers, many of them family businesses, and buy directly wherever we can. We choose natural materials for their character and modern molecules for their clarity and respect for nature."
+      },
+      {
+        "title": "The craft",
+        "body": "Each fragrance is weighed, blended and macerated in small batches, then rested for up to eight weeks before filtering. Our extraits are filled and finished by hand in numbered flacons."
+      }
+    ],
+    "valuesEyebrow": "What we believe",
+    "values": [
+      {
+        "title": "Fewer, better",
+        "body": "We release a new fragrance only when it is ready, never to fill a calendar."
+      },
+      {
+        "title": "Nothing hidden",
+        "body": "Every note we list is a note you can smell. No filler accords, no shortcuts."
+      },
+      {
+        "title": "Made to be kept",
+        "body": "Refillable glass, recycled cotton-paper boxes and fragrances that last on the skin."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "14",
+        "label": "fragrances"
+      },
+      {
+        "value": "8",
+        "label": "weeks of maceration"
+      },
+      {
+        "value": "23",
+        "label": "partner growers"
+      },
+      {
+        "value": "100%",
+        "label": "refillable flacons"
+      }
+    ],
+    "ctaTitle": "Find your fragrance",
+    "ctaBody": "Begin with a collection, or let a single note lead the way.",
+    "ctaPrimary": "Shop the fragrances",
+    "ctaSecondary": "Ask our concierge"
+  },
+  "contact": {
+    "eyebrow": "Client concierge",
+    "title": "We are here to help",
+    "intro": "For fragrance advice, questions about an order or press enquiries, write to us. Our concierge replies within two working days.",
+    "formTitle": "Send a message",
+    "name": "Full name",
+    "email": "Email",
+    "topic": "Subject",
+    "topics": {
+      "advice": "Fragrance advice",
+      "order": "An order",
+      "press": "Press & partnerships",
+      "other": "Something else"
+    },
+    "message": "Message",
+    "consent": "I agree that NOIRÉ PARFUMS may use my details to reply to this message.",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "required": "Required",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "topic": "Please choose a subject.",
+      "message": "Please write at least 20 characters.",
+      "consent": "Please accept so we can reply."
+    },
+    "errorSummary": "Please correct {count, plural, one {# field} other {# fields}} before sending.",
+    "successTitle": "Thank you, {name}",
+    "successBody": "Your message is ready. In this demonstration store it is not sent anywhere, but the form has been fully validated.",
+    "another": "Write another message",
+    "details": "Other ways to reach us",
+    "emailLabel": "Email",
+    "hoursLabel": "Hours",
+    "hours": "Monday to Friday, 10:00 – 18:00 CET",
+    "atelierLabel": "The atelier",
+    "atelier": "Visits to the atelier are by appointment only.",
+    "faqTitle": "Frequently asked",
+    "faq": [
+      {
+        "q": "How do I choose a fragrance online?",
+        "a": "Start with a note you already love and use the shop filters to narrow by family and collection. Every order includes two complimentary samples so you can try more."
+      },
+      {
+        "q": "How long does a fragrance last on the skin?",
+        "a": "Our eaux de parfum typically last six to eight hours, and our extraits from Les Absolus up to a full day, depending on the skin."
+      },
+      {
+        "q": "Can I return a fragrance?",
+        "a": "Unopened fragrances can be returned within 30 days of delivery. Opened bottles can be exchanged if the fragrance arrived damaged."
+      },
+      {
+        "q": "Are the flacons refillable?",
+        "a": "Yes. Every NOIRÉ flacon can be refilled, and the cap and box are designed to be kept."
+      }
+    ]
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "This page has evaporated",
+    "body": "The page you are looking for does not exist or has moved. Let us take you somewhere more fragrant.",
+    "cta": "Return home",
+    "shop": "Browse fragrances"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  }
+}

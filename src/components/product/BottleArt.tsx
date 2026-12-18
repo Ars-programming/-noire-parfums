@@ -4,7 +4,10 @@ import type { Product } from "@/types/product";
 export type BottleView = "front" | "angle" | "detail" | "box";
 
 interface BottleArtProps {
-  product: Pick<Product, "name" | "shape" | "palette" | "concentration" | "sizes">;
+  product: Pick<
+    Product,
+    "name" | "shape" | "palette" | "concentration" | "sizes"
+  >;
   view?: BottleView;
   /** Render without a backdrop, for use on coloured sections. */
   transparent?: boolean;
@@ -18,15 +21,35 @@ interface BottleArtProps {
  * Pure SVG: crisp at any size, no network request and no layout shift.
  * The 4:5 frame matches product photography so real photos can replace it 1:1.
  */
-export function BottleArt({
+export function BottleArt(props: BottleArtProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  return renderBottleSvg({ ...props, uid });
+}
+
+interface RenderOptions extends BottleArtProps {
+  /** Unique suffix for gradient ids. */
+  uid: string;
+  /** Font families for the label text. Defaults to the site's CSS font variables. */
+  fonts?: { serif: string; sans: string };
+  /** Render SVG <text>. Off for ImageResponse, which cannot draw SVG text; see bottleLabelBox(). */
+  text?: boolean;
+}
+
+/**
+ * Hook-free renderer behind BottleArt. Also used directly for social preview
+ * images (ImageResponse), where React hooks are not available.
+ */
+export function renderBottleSvg({
   product,
   view = "front",
   transparent = false,
   className,
   title,
   style,
-}: BottleArtProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  uid,
+  fonts = { serif: "var(--font-serif)", sans: "var(--font-sans)" },
+  text = true,
+}: RenderOptions) {
   const id = (name: string) => `${name}-${uid}`;
   const { palette, shape } = product;
   const isLightJuice = luminance(palette.liquid) > 0.6;
@@ -64,7 +87,11 @@ export function BottleArt({
           <stop offset="1" stopColor={palette.backdropDeep} />
         </linearGradient>
         <radialGradient id={id("halo")} cx="0.5" cy="0.42" r="0.55">
-          <stop offset="0" stopColor="#ffffff" stopOpacity={isLightBackdrop ? 0.55 : 0.16} />
+          <stop
+            offset="0"
+            stopColor="#ffffff"
+            stopOpacity={isLightBackdrop ? 0.55 : 0.16}
+          />
           <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={id("liquid")} x1="0" y1="0" x2="1" y2="0">
@@ -86,20 +113,33 @@ export function BottleArt({
         </linearGradient>
         <linearGradient id={id("cap")} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor={shade(palette.cap, -0.35)} />
-          <stop offset="0.3" stopColor={shade(palette.cap, isGoldCap ? 0.35 : 0.25)} />
+          <stop
+            offset="0.3"
+            stopColor={shade(palette.cap, isGoldCap ? 0.35 : 0.25)}
+          />
           <stop offset="0.55" stopColor={palette.cap} />
           <stop offset="1" stopColor={shade(palette.cap, -0.45)} />
         </linearGradient>
         <linearGradient id={id("plinth")} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor={shade(palette.backdrop, isLightBackdrop ? -0.05 : 0.18)} />
-          <stop offset="1" stopColor={shade(palette.backdrop, isLightBackdrop ? -0.22 : 0.02)} />
+          <stop
+            offset="0"
+            stopColor={shade(palette.backdrop, isLightBackdrop ? -0.05 : 0.18)}
+          />
+          <stop
+            offset="1"
+            stopColor={shade(palette.backdrop, isLightBackdrop ? -0.22 : 0.02)}
+          />
         </linearGradient>
         <linearGradient id={id("box")} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#efe9df" />
           <stop offset="1" stopColor="#d8d0c3" />
         </linearGradient>
         <radialGradient id={id("shadow")} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#000000" stopOpacity={isLightBackdrop ? 0.28 : 0.55} />
+          <stop
+            offset="0"
+            stopColor="#000000"
+            stopOpacity={isLightBackdrop ? 0.28 : 0.55}
+          />
           <stop offset="1" stopColor="#000000" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={id("reflect")} x1="0" y1="0" x2="0" y2="1">
@@ -121,35 +161,86 @@ export function BottleArt({
       <g transform={transform}>
         {view === "angle" && (
           <g>
-            <rect x="120" y={floor} width="360" height="200" fill={`url(#${id("plinth")})`} />
-            <rect x="120" y={floor} width="360" height="3" fill="#ffffff" opacity="0.18" />
+            <rect
+              x="120"
+              y={floor}
+              width="360"
+              height="200"
+              fill={`url(#${id("plinth")})`}
+            />
+            <rect
+              x="120"
+              y={floor}
+              width="360"
+              height="3"
+              fill="#ffffff"
+              opacity="0.18"
+            />
           </g>
         )}
 
         {view === "box" && (
           <g>
-            <rect x="320" y={floor - 400} width="210" height="400" fill={`url(#${id("box")})`} />
-            <rect x="320" y={floor - 400} width="10" height="400" fill="#000" opacity="0.06" />
-            <text
-              x="425"
-              y={floor - 230}
-              textAnchor="middle"
-              fill="#1a1714"
-              style={{ fontFamily: "var(--font-serif)", fontSize: 30, letterSpacing: 6 }}
-            >
-              NOIRÉ
-            </text>
-            <line x1="395" x2="455" y1={floor - 212} y2={floor - 212} stroke="#9a7645" strokeWidth="1" />
-            <text
-              x="425"
-              y={floor - 190}
-              textAnchor="middle"
-              fill="#3a342d"
-              style={{ fontFamily: "var(--font-sans)", fontSize: 9, letterSpacing: 3 }}
-            >
-              {product.name.toUpperCase()}
-            </text>
-            <ellipse cx="425" cy={floor + 4} rx="130" ry="10" fill={`url(#${id("shadow")})`} />
+            <rect
+              x="320"
+              y={floor - 400}
+              width="210"
+              height="400"
+              fill={`url(#${id("box")})`}
+            />
+            <rect
+              x="320"
+              y={floor - 400}
+              width="10"
+              height="400"
+              fill="#000"
+              opacity="0.06"
+            />
+            {text && (
+              <text
+                x="425"
+                y={floor - 230}
+                textAnchor="middle"
+                fill="#1a1714"
+                style={{
+                  fontFamily: fonts.serif,
+                  fontSize: 30,
+                  letterSpacing: 6,
+                }}
+              >
+                NOIRÉ
+              </text>
+            )}
+            <line
+              x1="395"
+              x2="455"
+              y1={floor - 212}
+              y2={floor - 212}
+              stroke="#9a7645"
+              strokeWidth="1"
+            />
+            {text && (
+              <text
+                x="425"
+                y={floor - 190}
+                textAnchor="middle"
+                fill="#3a342d"
+                style={{
+                  fontFamily: fonts.sans,
+                  fontSize: 9,
+                  letterSpacing: 3,
+                }}
+              >
+                {product.name.toUpperCase()}
+              </text>
+            )}
+            <ellipse
+              cx="425"
+              cy={floor + 4}
+              rx="130"
+              ry="10"
+              fill={`url(#${id("shadow")})`}
+            />
           </g>
         )}
 
@@ -212,7 +303,14 @@ export function BottleArt({
 
           {/* glass body */}
           <g clipPath={`url(#${id("glassClip")})`}>
-            <rect x={bx} y={by} width={geo.w} height={geo.h} fill={palette.liquidDeep} opacity="0.35" />
+            <rect
+              x={bx}
+              y={by}
+              width={geo.w}
+              height={geo.h}
+              fill={palette.liquidDeep}
+              opacity="0.35"
+            />
             {/* juice */}
             <rect
               x={bx + geo.wall}
@@ -255,10 +353,37 @@ export function BottleArt({
               opacity="0.4"
             />
             {/* glass sheen */}
-            <rect x={bx} y={by} width={geo.w} height={geo.h} fill={`url(#${id("glass")})`} />
-            <rect x={bx + geo.w * 0.09} y={by + 10} width={geo.w * 0.05} height={geo.h - 20} fill="#ffffff" opacity="0.28" />
-            <rect x={bx + geo.w * 0.17} y={by + 10} width={2} height={geo.h - 20} fill="#ffffff" opacity="0.22" />
-            <rect x={bx + geo.w * 0.88} y={by + 14} width={3} height={geo.h - 28} fill="#ffffff" opacity="0.18" />
+            <rect
+              x={bx}
+              y={by}
+              width={geo.w}
+              height={geo.h}
+              fill={`url(#${id("glass")})`}
+            />
+            <rect
+              x={bx + geo.w * 0.09}
+              y={by + 10}
+              width={geo.w * 0.05}
+              height={geo.h - 20}
+              fill="#ffffff"
+              opacity="0.28"
+            />
+            <rect
+              x={bx + geo.w * 0.17}
+              y={by + 10}
+              width={2}
+              height={geo.h - 20}
+              fill="#ffffff"
+              opacity="0.22"
+            />
+            <rect
+              x={bx + geo.w * 0.88}
+              y={by + 14}
+              width={3}
+              height={geo.h - 28}
+              fill="#ffffff"
+              opacity="0.18"
+            />
           </g>
           {/* glass edge */}
           <rect
@@ -282,15 +407,21 @@ export function BottleArt({
               fill={isLightJuice ? "#1a1714" : "#f4efe6"}
               opacity="0.94"
             />
-            <text
-              x="300"
-              y={labelY + labelH * 0.36}
-              textAnchor="middle"
-              fill={isLightJuice ? "#f4efe6" : "#14110e"}
-              style={{ fontFamily: "var(--font-serif)", fontSize: geo.labelFont, letterSpacing: 4 }}
-            >
-              NOIRÉ
-            </text>
+            {text && (
+              <text
+                x="300"
+                y={labelY + labelH * 0.36}
+                textAnchor="middle"
+                fill={isLightJuice ? "#f4efe6" : "#14110e"}
+                style={{
+                  fontFamily: fonts.serif,
+                  fontSize: geo.labelFont,
+                  letterSpacing: 4,
+                }}
+              >
+                NOIRÉ
+              </text>
+            )}
             <line
               x1={300 - labelW * 0.18}
               x2={300 + labelW * 0.18}
@@ -299,24 +430,38 @@ export function BottleArt({
               stroke="#9a7645"
               strokeWidth="0.8"
             />
-            <text
-              x="300"
-              y={labelY + labelH * 0.7}
-              textAnchor="middle"
-              fill={isLightJuice ? "#d9d1c4" : "#3a342d"}
-              style={{ fontFamily: "var(--font-sans)", fontSize: geo.labelFont * 0.34, letterSpacing: 2.2 }}
-            >
-              {product.name.toUpperCase()}
-            </text>
-            <text
-              x="300"
-              y={labelY + labelH * 0.87}
-              textAnchor="middle"
-              fill={isLightJuice ? "#a89e91" : "#7d7266"}
-              style={{ fontFamily: "var(--font-sans)", fontSize: geo.labelFont * 0.26, letterSpacing: 1.8 }}
-            >
-              {product.concentration === "extrait" ? "EXTRAIT DE PARFUM" : "EAU DE PARFUM"}
-            </text>
+            {text && (
+              <text
+                x="300"
+                y={labelY + labelH * 0.7}
+                textAnchor="middle"
+                fill={isLightJuice ? "#d9d1c4" : "#3a342d"}
+                style={{
+                  fontFamily: fonts.sans,
+                  fontSize: geo.labelFont * 0.34,
+                  letterSpacing: 2.2,
+                }}
+              >
+                {product.name.toUpperCase()}
+              </text>
+            )}
+            {text && (
+              <text
+                x="300"
+                y={labelY + labelH * 0.87}
+                textAnchor="middle"
+                fill={isLightJuice ? "#a89e91" : "#7d7266"}
+                style={{
+                  fontFamily: fonts.sans,
+                  fontSize: geo.labelFont * 0.26,
+                  letterSpacing: 1.8,
+                }}
+              >
+                {product.concentration === "extrait"
+                  ? "EXTRAIT DE PARFUM"
+                  : "EAU DE PARFUM"}
+              </text>
+            )}
           </g>
         </g>
       </g>
@@ -324,10 +469,63 @@ export function BottleArt({
   );
 }
 
+/** Label rectangle of a front-view flacon, in the 600×750 viewBox. */
+export function bottleLabelBox(shape: Product["shape"]) {
+  const geo = GEOMETRY[shape];
+  const by = 600 - geo.h;
+  const w = geo.w * 0.56;
+  return {
+    x: 300 - w / 2,
+    y: by + geo.h * 0.42,
+    w,
+    h: geo.labelH,
+    font: geo.labelFont,
+  };
+}
+
 const GEOMETRY = {
-  column: { w: 190, h: 300, r: 6, wall: 9, base: 34, neck: 18, neckW: 46, capW: 74, capH: 118, capR: 3, labelH: 92, labelFont: 26 },
-  flask: { w: 250, h: 250, r: 34, wall: 12, base: 30, neck: 16, neckW: 54, capW: 96, capH: 82, capR: 4, labelH: 86, labelFont: 26 },
-  monolith: { w: 230, h: 290, r: 4, wall: 16, base: 46, neck: 14, neckW: 60, capW: 112, capH: 96, capR: 2, labelH: 90, labelFont: 27 },
+  column: {
+    w: 190,
+    h: 300,
+    r: 6,
+    wall: 9,
+    base: 34,
+    neck: 18,
+    neckW: 46,
+    capW: 74,
+    capH: 118,
+    capR: 3,
+    labelH: 92,
+    labelFont: 26,
+  },
+  flask: {
+    w: 250,
+    h: 250,
+    r: 34,
+    wall: 12,
+    base: 30,
+    neck: 16,
+    neckW: 54,
+    capW: 96,
+    capH: 82,
+    capR: 4,
+    labelH: 86,
+    labelFont: 26,
+  },
+  monolith: {
+    w: 230,
+    h: 290,
+    r: 4,
+    wall: 16,
+    base: 46,
+    neck: 14,
+    neckW: 60,
+    capW: 112,
+    capH: 96,
+    capR: 2,
+    labelH: 90,
+    labelFont: 27,
+  },
 } as const;
 
 function hexToRgb(hex: string): [number, number, number] {

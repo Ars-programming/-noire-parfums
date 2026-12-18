@@ -31,21 +31,22 @@ export function LocaleSwitcher({ className, tone = "dark" }: { className?: strin
     >
       {routing.locales.map((l, i) => (
         <span key={l} className="flex items-center gap-1">
-          {i > 0 && <span aria-hidden="true" className={tone === "light" ? "text-ivory/40" : "text-stone"}>/</span>}
+          {i > 0 && <span aria-hidden="true" className={tone === "light" ? "text-ivory/40" : "text-taupe"}>/</span>}
           <button
             type="button"
             lang={l}
             onClick={() => switchTo(l)}
             aria-pressed={l === locale}
-            aria-label={t("nav.switchLanguage", { language: t(`languages.${l}`) })}
             className={cn(
               "px-1 py-2 uppercase transition-colors",
               l === locale
                 ? tone === "light" ? "text-ivory" : "text-ink"
-                : tone === "light" ? "text-ivory/50 hover:text-ivory" : "text-stone hover:text-ink",
+                : tone === "light" ? "text-ivory/65 hover:text-ivory" : "text-taupe hover:text-ink",
             )}
           >
             {l}
+            {/* Accessible name starts with the visible code: "EN, English". */}
+            <span className="sr-only">, {t(`languages.${l}`)}</span>
           </button>
         </span>
       ))}

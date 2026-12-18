@@ -112,7 +112,7 @@ function CheckOption({
         {checked && <Check className="size-3" strokeWidth={2} />}
       </span>
       <span className={cn("flex-1", checked ? "text-ink" : "text-umber")}>{label}</span>
-      {count !== undefined && <span className="text-xs text-stone tabular-nums">{count}</span>}
+      {count !== undefined && <span className="text-xs text-taupe tabular-nums">{count}</span>}
     </label>
   );
 }

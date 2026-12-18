@@ -43,10 +43,10 @@
     "closeMenu": "Закрыть меню",
     "mainNav": "Основная навигация",
     "language": "Язык",
-    "switchLanguage": "Переключить язык на {language}",
     "cartCount": "Корзина, {count, plural, =0 {пусто} one {# товар} few {# товара} many {# товаров} other {# товара}}",
     "wishlistCount": "Избранное, {count, plural, =0 {пусто} one {# аромат} few {# аромата} many {# ароматов} other {# аромата}}",
-    "announcement": "Бесплатная доставка от $250 · Два пробника в каждом заказе"
+    "announcement": "Бесплатная доставка от $250 · Два пробника в каждом заказе",
+    "announcementLabel": "Информация магазина"
   },
   "languages": {
     "en": "English",

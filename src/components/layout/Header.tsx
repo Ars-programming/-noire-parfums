@@ -35,11 +35,11 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-ink text-ivory">
+      <aside aria-label={t("announcementLabel")} className="bg-ink text-ivory">
         <p className="container-luxe py-2.5 text-center text-[0.625rem] font-medium tracking-[0.2em] uppercase sm:text-[0.6875rem]">
           {t("announcement")}
         </p>
-      </div>
+      </aside>
       <header
         className={cn(
           "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",

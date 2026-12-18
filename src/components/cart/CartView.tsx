@@ -40,7 +40,7 @@ export function CartView() {
   return (
     <div className="container-luxe grid gap-12 pb-28 lg:grid-cols-[1fr_400px] lg:gap-20">
       <section aria-label={t("cart.title")}>
-        <p className="border-b border-line pb-4 text-sm text-taupe">{t("cart.itemCount", { count: totals.count })}</p>
+        <h2 className="border-b border-line pb-4 font-sans text-sm text-taupe">{t("cart.itemCount", { count: totals.count })}</h2>
         <ul className="divide-y divide-line border-b border-line">
           {lines.map((line) => (
             <CartLineItem key={`${line.slug}-${line.ml}`} line={line} size="lg" />

@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/product/
     path: `/product/${slug}`,
     title: `${product.name} — ${t(product.concentration)}`,
     description: `${product.copy[locale].tagline} ${product.copy[locale].description}`,
+    // Uses the product-specific opengraph-image.tsx in this folder.
+    image: false,
   });
 }
 
@@ -119,7 +121,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
             </div>
             <div>
               <dt className="label text-taupe">{t("product.intensity")}</dt>
-              <dd className="mt-2 flex items-center gap-1.5" aria-label={t("product.intensityValue", { value: product.intensity })}>
+              <dd className="mt-2 flex items-center gap-1.5">
+                <span className="sr-only">{t("product.intensityValue", { value: product.intensity })}</span>
                 {Array.from({ length: 5 }, (_, i) => (
                   <span key={i} aria-hidden="true" className={i < product.intensity ? "h-1 w-5 bg-ink" : "h-1 w-5 bg-line"} />
                 ))}

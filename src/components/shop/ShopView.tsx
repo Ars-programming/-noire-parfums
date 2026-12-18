@@ -19,6 +19,7 @@ export function ShopView() {
   const [q, setQ] = useState(filters.q);
   const searchId = useId();
   const sortId = useId();
+  const resultsHeadingId = useId();
 
   // Keep the input in sync when the URL changes elsewhere (header search, back button).
   const [syncedQ, setSyncedQ] = useState(filters.q);
@@ -68,14 +69,14 @@ export function ShopView() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={t("shop.searchPlaceholder")}
-              className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-stone focus-visible:outline-none sm:text-sm"
+              className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-taupe focus-visible:outline-none sm:text-sm"
             />
           </div>
           <p className="ml-auto text-xs text-taupe tabular-nums" aria-live="polite">
             {t("shop.results", { count: results.length })}
           </p>
           <div className="flex items-center gap-2">
-            <label htmlFor={sortId} className="label hidden text-taupe sm:block">
+            <label htmlFor={sortId} className="label sr-only text-taupe sm:not-sr-only">
               {t("shop.sort")}
             </label>
             <select
@@ -106,7 +107,10 @@ export function ShopView() {
           </div>
         </aside>
 
-        <section aria-label={t("shop.title")}>
+        <section aria-labelledby={resultsHeadingId}>
+          <h2 id={resultsHeadingId} className="sr-only">
+            {t("shop.results", { count: results.length })}
+          </h2>
           {(chips.length > 0 || filters.price || filters.q) && (
             <div className="mb-8 flex flex-wrap items-center gap-2">
               {filters.q && <p className="mr-2 font-serif text-2xl">{t("shop.searchFor", { query: filters.q })}</p>}

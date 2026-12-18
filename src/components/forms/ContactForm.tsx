@@ -131,7 +131,7 @@ export function ContactForm() {
           aria-invalid={!!errors.topic || undefined}
           aria-describedby={describedBy("topic")}
           required
-          className={cn(inputClass(!!errors.topic), "cursor-pointer", !values.topic && "text-stone")}
+          className={cn(inputClass(!!errors.topic), "cursor-pointer", !values.topic && "text-taupe")}
         >
           <option value="" disabled>
             —

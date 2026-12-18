@@ -56,7 +56,7 @@ export function SearchOverlay() {
             placeholder={t("search.placeholder")}
             autoComplete="off"
             aria-controls={resultsId}
-            className="h-12 min-w-0 flex-1 bg-transparent font-serif text-2xl outline-none placeholder:text-stone focus-visible:outline-none sm:text-4xl"
+            className="h-12 min-w-0 flex-1 bg-transparent font-serif text-2xl outline-none placeholder:text-taupe focus-visible:outline-none sm:text-4xl"
           />
         </form>
 

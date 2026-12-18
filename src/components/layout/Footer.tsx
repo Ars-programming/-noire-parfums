@@ -69,7 +69,7 @@ export async function Footer() {
         </div>
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h3 className="label font-sans text-ivory/50">{col.title}</h3>
+            <h3 className="label font-sans text-ivory/65">{col.title}</h3>
             <ul className="mt-5 space-y-3">
               {col.links.map((link) => (
                 <li key={link.label}>
@@ -84,7 +84,7 @@ export async function Footer() {
       </div>
 
       <div className="border-t border-ivory/10">
-        <div className="container-luxe flex flex-col gap-4 py-6 text-[0.6875rem] tracking-[0.12em] text-ivory/50 uppercase md:flex-row md:items-center md:justify-between">
+        <div className="container-luxe flex flex-col gap-4 py-6 text-[0.6875rem] tracking-[0.12em] text-ivory/65 uppercase md:flex-row md:items-center md:justify-between">
           <p>{t("footer.rights", { year })}</p>
           <p className="hidden lg:block">{t("footer.madeIn")}</p>
           <div className="flex items-center gap-6">
@@ -92,7 +92,7 @@ export async function Footer() {
             <LocaleSwitcher tone="light" />
           </div>
         </div>
-        <p className="container-luxe pb-6 text-[0.6875rem] text-ivory/35">{t("common.demoNote")}</p>
+        <p className="container-luxe pb-6 text-[0.6875rem] text-ivory/60">{t("common.demoNote")}</p>
       </div>
     </footer>
   );

@@ -49,7 +49,7 @@ export function WishlistView() {
           return (
             <li key={p.slug} className="flex flex-col">
               <div className="relative">
-                <Link href={`/product/${p.slug}`} className="group block overflow-hidden bg-sand">
+                <Link href={`/product/${p.slug}`} className="group block overflow-hidden bg-sand" tabIndex={-1} aria-hidden="true">
                   <BottleArt product={p} className="aspect-[4/5] w-full transition-transform duration-1000 group-hover:scale-105" />
                 </Link>
                 <button
@@ -76,7 +76,7 @@ export function WishlistView() {
                   openPanel("cart");
                 }}
               >
-                {t("wishlist.moveToBag")} · {defaultMl} {locale === "ru" ? "мл" : "ml"}
+                {t("wishlist.moveToBag")} · {t("product.sizeOption", { ml: defaultMl })}
               </Button>
             </li>
           );

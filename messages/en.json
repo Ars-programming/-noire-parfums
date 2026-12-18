@@ -43,10 +43,10 @@
     "closeMenu": "Close menu",
     "mainNav": "Main navigation",
     "language": "Language",
-    "switchLanguage": "Switch language to {language}",
     "cartCount": "Bag, {count, plural, =0 {empty} one {# item} other {# items}}",
     "wishlistCount": "Wishlist, {count, plural, =0 {empty} one {# item} other {# items}}",
-    "announcement": "Complimentary delivery over $250 · Two samples with every order"
+    "announcement": "Complimentary delivery over $250 · Two samples with every order",
+    "announcementLabel": "Store information"
   },
   "languages": {
     "en": "English",

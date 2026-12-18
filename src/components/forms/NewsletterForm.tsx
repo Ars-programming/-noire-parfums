@@ -77,7 +77,7 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
           {t("invalid")}
         </p>
       ) : (
-        <p id={`${id}-consent`} className={cn("mt-3 text-xs leading-relaxed", light ? "text-ivory/55" : "text-taupe")}>
+        <p id={`${id}-consent`} className={cn("mt-3 text-xs leading-relaxed", light ? "text-ivory/65" : "text-taupe")}>
           {t("consent")}
         </p>
       )}

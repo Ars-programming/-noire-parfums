@@ -11,9 +11,10 @@ npm install
 npm run dev          # http://localhost:3000  (redirects to /en)
 ```
 
-Production build:
+Production build (needs the site URL, see below):
 
 ```bash
+cp .env.example .env.local   # then set NEXT_PUBLIC_SITE_URL=http://localhost:3000 for a local test
 npm run build
 npm start
 ```
@@ -25,7 +26,15 @@ npx tsc --noEmit     # type check
 npm run lint         # ESLint
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.your-domain.com`) before deploying so canonical URLs, hreflang, the sitemap and structured data use the real domain.
+## Site URL
+
+`NEXT_PUBLIC_SITE_URL` is the public address used for canonical URLs, hreflang, the sitemap, robots.txt, social preview images and structured data (see `.env.example`).
+
+- `npm run dev`: optional, defaults to `http://localhost:3000`.
+- Vercel: optional. Without it, the production domain Vercel assigns (`VERCEL_PROJECT_PRODUCTION_URL`) is used; set it when you connect your own domain.
+- Any other production build: required. The build stops with a clear error if it is missing, so a localhost address can never go live.
+
+Social preview images are generated per language at `/[locale]/opengraph-image` and per product at `/[locale]/product/[slug]/opengraph-image`. Their fonts are in `src/assets/fonts` (SIL Open Font License).
 
 ## Structure
 

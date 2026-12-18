@@ -1,6 +1,6 @@
 # NOIRÉ PARFUMS
 
-[![CI](https://github.com/Ars-programming/noire-parfums/actions/workflows/ci.yml/badge.svg)](https://github.com/Ars-programming/noire-parfums/actions/workflows/ci.yml)
+[![CI](https://github.com/Ars-programming/-noire-parfums/actions/workflows/ci.yml/badge.svg)](https://github.com/Ars-programming/-noire-parfums/actions/workflows/ci.yml)
 
 A bilingual (English / Russian) storefront for an original, independent luxury perfume house. It is built as a portfolio-grade frontend: editorial typography, restrained motion, a complete shopping flow and production-ready SEO, accessibility and security. Frontend only: there is no backend, and no orders or payments are processed.
 
@@ -79,7 +79,7 @@ Social preview images are generated per language at `/[locale]/opengraph-image` 
 ## Deploy to Vercel
 
 1. Sign in at [vercel.com](https://vercel.com) with GitHub (the free Hobby plan is enough).
-2. **Add New → Project**, then import `Ars-programming/noire-parfums`.
+2. **Add New → Project**, then import `Ars-programming/-noire-parfums`.
 3. Keep the detected defaults (Framework: Next.js, Build: `next build`). No environment variables are required: the Vercel production domain is used for canonical URLs automatically.
 4. Click **Deploy**. When you later connect your own domain, add `NEXT_PUBLIC_SITE_URL=https://your-domain` under Settings → Environment Variables and redeploy.
 

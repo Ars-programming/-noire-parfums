@@ -57,7 +57,7 @@ npm start
 Checks:
 
 ```bash
-npm run typecheck    # TypeScript
+npm run typecheck    # TypeScript (generates route types first)
 npm run lint         # ESLint
 npm run build        # production build
 npx playwright install chromium   # once, downloads the test browser

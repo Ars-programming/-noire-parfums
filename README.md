@@ -4,7 +4,7 @@
 
 A bilingual (English / Russian) storefront for an original, independent luxury perfume house. It is built as a portfolio-grade frontend: editorial typography, restrained motion, a complete shopping flow and production-ready SEO, accessibility and security. Frontend only: there is no backend, and no orders or payments are processed.
 
-**Live demo:** not deployed yet (see [Deploy to Vercel](#deploy-to-vercel)).
+**Live demo:** [noire-parfums-five.vercel.app](https://noire-parfums-five.vercel.app/en)
 
 ![Home page](docs/screenshots/home-desktop.jpg)
 

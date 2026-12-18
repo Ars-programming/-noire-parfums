@@ -5,8 +5,11 @@ import { fromPrice } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types/product";
-import { BottleArt } from "./BottleArt";
+import { ProductImage } from "./ProductImage";
 import { WishlistButton } from "./WishlistButton";
+
+const CARD_SIZES =
+  "(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 50vw";
 
 export function ProductCard({
   product,
@@ -22,19 +25,25 @@ export function ProductCard({
   const copy = product.copy[locale];
 
   return (
-    <article className={cn("group relative flex flex-col", className)} data-priority={priority || undefined}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
-        <BottleArt
+    <article
+      className={cn("group relative flex flex-col", className)}
+      data-priority={priority || undefined}
+    >
+      <div className="bg-sand relative aspect-[4/5] overflow-hidden">
+        <ProductImage
           product={product}
-          className="absolute inset-0 size-full transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]"
+          sizes={CARD_SIZES}
+          priority={priority}
+          className="transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]"
         />
-        <BottleArt
+        <ProductImage
           product={product}
-          view="angle"
-          className="absolute inset-0 size-full opacity-0 transition-opacity duration-700 ease-[var(--ease-luxe)] group-hover:opacity-100"
+          index={1}
+          sizes={CARD_SIZES}
+          className="opacity-0 transition-opacity duration-700 ease-[var(--ease-luxe)] group-hover:opacity-100"
         />
         {product.isNew && (
-          <span className="absolute top-4 left-4 bg-ivory/90 px-2.5 py-1 label text-[0.5625rem] text-ink">
+          <span className="bg-ivory/90 label text-ink absolute top-4 left-4 px-2.5 py-1 text-[0.5625rem]">
             {t("common.new")}
           </span>
         )}
@@ -47,19 +56,24 @@ export function ProductCard({
           )}
         />
       </div>
-      <div className="mt-5 flex items-start justify-between gap-4">
+      <div className="mt-4 flex flex-col gap-1.5 sm:mt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0">
-          <p className="label text-[0.5625rem] text-taupe">
+          <p className="label text-taupe sm:tracking-label truncate text-[0.5625rem] tracking-[0.16em]">
             {t(`concentration.${product.concentration}`)}
           </p>
-          <h3 className="mt-2 font-serif text-2xl leading-tight">
-            <Link href={`/product/${product.slug}`} className="after:absolute after:inset-0 after:content-['']">
+          <h3 className="mt-2 font-serif text-xl leading-tight sm:text-2xl">
+            <Link
+              href={`/product/${product.slug}`}
+              className="after:absolute after:inset-0 after:content-['']"
+            >
               {product.name}
             </Link>
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-taupe">{copy.tagline}</p>
+          <p className="text-taupe mt-1.5 line-clamp-2 text-sm leading-relaxed max-sm:text-[0.8125rem]">
+            {copy.tagline}
+          </p>
         </div>
-        <p className="shrink-0 pt-6 text-sm tabular-nums">
+        <p className="shrink-0 text-sm tabular-nums sm:pt-6">
           {t("common.from", { price: formatPrice(fromPrice(product), locale) })}
         </p>
       </div>
@@ -70,6 +84,10 @@ export function ProductCard({
 function isDark(product: Product) {
   const h = product.palette.backdrop.replace("#", "");
   const n = parseInt(h, 16);
-  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  const lum =
+    (0.2126 * ((n >> 16) & 255) +
+      0.7152 * ((n >> 8) & 255) +
+      0.0722 * (n & 255)) /
+    255;
   return lum < 0.5;
 }

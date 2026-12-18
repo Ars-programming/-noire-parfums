@@ -46,3 +46,7 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# original photography (optimized copies live in public/images)
+/images-src/**/*
+!/images-src/.gitkeep

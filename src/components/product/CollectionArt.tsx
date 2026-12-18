@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { getProductsByCollection } from "@/lib/catalog";
+import { getEditorial } from "@/lib/images";
 import type { Collection } from "@/types/product";
 import { BottleArt } from "./BottleArt";
 
@@ -13,6 +15,24 @@ export function CollectionArt({
   /** Without backdrop or grain, for placing on an already coloured section. */
   bare?: boolean;
 }) {
+  const photo = getEditorial(`collection-${collection.slug}`);
+  if (photo) {
+    return (
+      <div className={className}>
+        <div className="absolute inset-0 overflow-hidden">
+          <Image
+            src={photo.src}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            placeholder="blur"
+            blurDataURL={photo.blurDataURL}
+            className="object-cover"
+          />
+        </div>
+      </div>
+    );
+  }
   const items = getProductsByCollection(collection.slug).slice(0, 3);
   return (
     <div
@@ -20,7 +40,9 @@ export function CollectionArt({
       style={
         bare
           ? undefined
-          : { background: `linear-gradient(160deg, ${collection.palette.backdrop}, ${collection.palette.backdropDeep})` }
+          : {
+              background: `linear-gradient(160deg, ${collection.palette.backdrop}, ${collection.palette.backdropDeep})`,
+            }
       }
     >
       {!bare && <div className="grain absolute inset-0" />}

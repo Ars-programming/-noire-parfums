@@ -105,7 +105,11 @@ tests/               Playwright end-to-end tests
 
 ## Product imagery
 
-Product and collection visuals are original SVG renderings (`src/components/product/BottleArt.tsx`) in a 4:5 frame. To use photography instead, add images under `public/images/products/<slug>/` and swap `BottleArt` for `next/image` in `ProductCard` and `ProductGallery`; AVIF/WebP output is already configured.
+Each product and editorial spot shows a photograph when one exists and the drawn flacon (`BottleArt`) otherwise, so the site never shows a broken image.
+
+1. Generate the photographs with the prompts in [`docs/image-prompts.md`](docs/image-prompts.md) (3 per fragrance plus 6 editorial images).
+2. Save originals as `images-src/products/<slug>/1.jpg`, `2.jpg`, `3.jpg` and `images-src/editorial/<key>.jpg` (originals are git-ignored).
+3. Run `npm run images`. It writes resized WebP files to `public/images/` and their sizes and blur placeholders to `src/data/image-manifest.json`; `next/image` serves AVIF/WebP at the right width.
 
 ## License
 

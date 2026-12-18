@@ -275,7 +275,8 @@
       "Labdanum"
     ],
     "quoteBody": "A fragrance should not announce you. It should be discovered, slowly, by the people who come close.",
-    "quoteAuthor": "Founder's note"
+    "quoteAuthor": "Founder's note",
+    "spotlightImageAlt": "{name} flacon resting on travertine beside a dried amber resin"
   },
   "about": {
     "eyebrow": "Our story",
@@ -400,5 +401,9 @@
     "title": "Something went wrong",
     "body": "An unexpected error occurred. Please try again.",
     "retry": "Try again"
+  },
+  "images": {
+    "hero": "{name} flacon on travertine in soft morning light",
+    "atelier": "NOIRÉ flacons on a travertine table in the atelier, in soft daylight"
   }
 }

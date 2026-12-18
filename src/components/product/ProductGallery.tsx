@@ -6,20 +6,28 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import type { Product } from "@/types/product";
-import { BottleArt, type BottleView } from "./BottleArt";
+import { getProductPhotos } from "@/lib/images";
+import type { BottleView } from "./BottleArt";
+import { ProductImage } from "./ProductImage";
 
 const VIEWS: BottleView[] = ["front", "angle", "detail", "box"];
 
 export function ProductGallery({ product }: { product: Product }) {
   const t = useTranslations("product");
   const [index, setIndex] = useState(0);
-  const total = VIEWS.length;
+  const photoCount = getProductPhotos(product.slug).length;
+  const views = photoCount ? VIEWS.slice(0, photoCount) : VIEWS;
+  const total = views.length;
   const go = (i: number) => setIndex((i + total) % total);
 
   return (
-    <section aria-roledescription="carousel" aria-label={t("gallery")} className="lg:sticky lg:top-24">
+    <section
+      aria-roledescription="carousel"
+      aria-label={t("gallery")}
+      className="lg:sticky lg:top-24"
+    >
       <div
-        className="relative aspect-[4/5] overflow-hidden bg-sand"
+        className="bg-sand relative aspect-[4/5] overflow-hidden"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(index + 1);
           if (e.key === "ArrowLeft") go(index - 1);
@@ -27,7 +35,7 @@ export function ProductGallery({ product }: { product: Product }) {
       >
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
-            key={VIEWS[index]}
+            key={views[index]}
             className="absolute inset-0"
             initial={{ opacity: 0, scale: 1.02 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -41,33 +49,51 @@ export function ProductGallery({ product }: { product: Product }) {
               else if (info.offset.x > 60) go(index - 1);
             }}
           >
-            <BottleArt
+            <ProductImage
               product={product}
-              view={VIEWS[index]}
-              className="size-full"
-              title={t(`views.${VIEWS[index]}`, { name: product.name })}
+              index={index}
+              priority={index === 0}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              alt={t(`views.${views[index]}`, { name: product.name })}
+              className="pointer-events-none select-none"
             />
           </motion.div>
         </AnimatePresence>
         <div className="absolute inset-x-4 bottom-4 flex items-center justify-between">
-          <p className="bg-ivory/85 px-2.5 py-1 text-[0.625rem] tracking-[0.18em] tabular-nums" aria-live="polite">
-            <span className="sr-only">{t("imageOf", { current: index + 1, total })}</span>
+          <p
+            className="bg-ivory/85 px-2.5 py-1 text-[0.625rem] tracking-[0.18em] tabular-nums"
+            aria-live="polite"
+          >
+            <span className="sr-only">
+              {t("imageOf", { current: index + 1, total })}
+            </span>
             <span aria-hidden="true">
-              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {String(total).padStart(2, "0")}
             </span>
           </p>
           <div className="flex gap-1">
-            <button type="button" onClick={() => go(index - 1)} aria-label={t("prev")} className="grid size-10 place-items-center bg-ivory/85 hover:bg-ivory">
+            <button
+              type="button"
+              onClick={() => go(index - 1)}
+              aria-label={t("prev")}
+              className="bg-ivory/85 hover:bg-ivory grid size-10 place-items-center"
+            >
               <ChevronLeft className="size-4" strokeWidth={1.25} />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label={t("next")} className="grid size-10 place-items-center bg-ivory/85 hover:bg-ivory">
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              aria-label={t("next")}
+              className="bg-ivory/85 hover:bg-ivory grid size-10 place-items-center"
+            >
               <ChevronRight className="size-4" strokeWidth={1.25} />
             </button>
           </div>
         </div>
       </div>
       <ul className="mt-3 grid grid-cols-4 gap-3">
-        {VIEWS.map((v, i) => (
+        {views.map((v, i) => (
           <li key={v}>
             <button
               type="button"
@@ -75,11 +101,15 @@ export function ProductGallery({ product }: { product: Product }) {
               aria-label={t("viewImage", { index: i + 1 })}
               aria-current={i === index}
               className={cn(
-                "block w-full overflow-hidden bg-sand transition-opacity",
-                i === index ? "opacity-100 ring-1 ring-ink ring-offset-2 ring-offset-ivory" : "opacity-60 hover:opacity-100",
+                "bg-sand block w-full overflow-hidden transition-opacity",
+                i === index
+                  ? "ring-ink ring-offset-ivory opacity-100 ring-1 ring-offset-2"
+                  : "opacity-60 hover:opacity-100",
               )}
             >
-              <BottleArt product={product} view={v} className="aspect-[4/5] w-full" />
+              <span className="relative block aspect-[4/5] w-full">
+                <ProductImage product={product} index={i} sizes="12vw" />
+              </span>
             </button>
           </li>
         ))}
